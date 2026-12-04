@@ -87,7 +87,14 @@ void main() {
 
 	#include <logdepthbuf_fragment>
 
-	diffuseColor.rgb *= vColor;
+	// as three's color_fragment chunk did: the vertex shader writes vColor only for a material
+	// with vertex colours, and one without them (the box, the grid, the orb axes) keeps its diffuse
+
+	#ifdef USE_COLOR
+
+		diffuseColor.rgb *= vColor;
+
+	#endif
 
 	#ifdef CV_HEIGHT
 

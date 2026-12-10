@@ -28,8 +28,8 @@ class TextureLookup {
 		const base = boundingBox.min;
 		const range = boundingBox.getSize( new Vector3() );
 
-		this.transform.scale( width / range.x, height/ range.y, 1 );
-		this.transform.multiply( new Matrix3().translate( - base.x, - base.y ) );
+		this.transform.makeScale( width / range.x, height/ range.y, 1 );
+		this.transform.multiply( new Matrix3().makeTranslation( - base.x, - base.y ) );
 
 		this.base = base;
 		this.range = range;

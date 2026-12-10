@@ -16,7 +16,7 @@ import {
 	RGBAFormat,
 	RepeatWrapping,
 	Scene,
-	Source,
+	TextureSource,
 	Vector3
 } from '../Three';
 
@@ -752,7 +752,7 @@ class GLTFWriter {
 
 		const texture = reference.clone();
 
-		texture.source = new Source( canvas );
+		texture.source = new TextureSource( canvas );
 
 		return texture;
 
